@@ -30601,7 +30601,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5114061690955760882, guid: 3b745cfa20f40054fb8e0c90e289078a, type: 3}
       propertyPath: sceneToLoad
-      value: Level 1
+      value: Level 3
       objectReference: {fileID: 0}
     - target: {fileID: 5114061690955760882, guid: 3b745cfa20f40054fb8e0c90e289078a, type: 3}
       propertyPath: SceneTransitionName
@@ -30663,6 +30663,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 3.44
       objectReference: {fileID: 0}
+    - target: {fileID: 5114061692061331243, guid: 3b745cfa20f40054fb8e0c90e289078a, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 814811882}
     - target: {fileID: 5114061692061331243, guid: 3b745cfa20f40054fb8e0c90e289078a, type: 3}
       propertyPath: transitionName
       value: WEntry

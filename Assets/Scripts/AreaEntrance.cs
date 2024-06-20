@@ -6,11 +6,13 @@ public class AreaEntrance : MonoBehaviour
 {
     // Start is called before the first frame update
     public string transitionName;
+    public Player player;
 
     private void Start()
     {
         if (transitionName == SceneManagement.Instance.SceneTransitionName) {
-            Player.Instance.transform.position = this.transform.position;
+            player.transform.position = this.transform.position;
+            UIFade.Instance.FadeToClear();
         }
     }
 }

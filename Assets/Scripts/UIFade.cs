@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 public class UIFade : Singleton<UIFade>
 {
-    private Image fadeScreen;
-    private float fadeSpeed = 1f;
+    public Image fadeScreen;
+    public float fadeSpeed = 1f;
 
     private IEnumerator fadeRoutine;
 
