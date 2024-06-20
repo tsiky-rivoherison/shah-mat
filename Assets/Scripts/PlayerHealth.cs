@@ -44,10 +44,10 @@ public class PlayerHealth : MonoBehaviour
                 maxHealth = 1;
                 break;
             case 1:
-                maxHealth = 3;
+                maxHealth = 2;
                 break;
             case 2:
-                maxHealth = 3;
+                maxHealth = 2;
                 break;
             case 3:
                 maxHealth = 5;

@@ -5,6 +5,7 @@ public class EnemyKing : MonoBehaviour
 {
     // Nom de la scène à charger
     public string sceneToLoad;
+    public string SceneTransitionName;
 
     // Cette méthode est appelée lorsqu'un autre collider entre dans le trigger collider attaché à ce GameObject
     private void OnTriggerEnter2D(Collider2D collision)
@@ -14,6 +15,7 @@ public class EnemyKing : MonoBehaviour
         {
             // Charge la nouvelle scène
             SceneManager.LoadScene(sceneToLoad);
+            SceneManagement.Instance.SetTransitionName(SceneTransitionName);
         }
     }
 }
