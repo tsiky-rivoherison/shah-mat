@@ -1,0 +1,190 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public float defaultMoveSpeed = 3f;
+    private float moveSpeed;
+    private Rigidbody2D rb;
+    private Vector2 moveDirection;
+
+    private SwitchPlayer switchPlayer;
+    private bool isTeleporting = false;
+    private float teleportCooldown = 0.2f;
+    public LayerMask waterLayer;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+        {
+            Debug.LogError("Rigidbody2D manquant sur l'objet Player !");
+        }
+
+        switchPlayer = GetComponent<SwitchPlayer>();
+        if (switchPlayer == null)
+        {
+            Debug.LogError("SwitchPlayer script is missing on the object Player!");
+        }
+
+    }
+
+    void Update()
+    {
+        if (!isTeleporting)
+        {
+            ProcessInputs();
+        }
+    }
+
+    void FixedUpdate()
+    {
+        Move();
+    }
+
+    void ProcessInputs()
+    {
+        moveDirection = Vector2.zero;
+        int activePiece = switchPlayer.GetCurrentPieceIndex();
+
+        switch (activePiece)
+        {
+            case 0: // Pawn
+                moveSpeed = 3f;
+                ProcessPawnInputs();
+                break;
+            case 1: // Bishop
+                moveSpeed = 9f;
+                ProcessBishopInputs();
+                break;
+            case 2: // Knight
+                moveSpeed = 4f;
+                ProcessKnightInputs();
+                break;
+            case 3: // Rook
+                moveSpeed = 4f;
+                ProcessRookInputs();
+                break;
+            case 4: // Queen
+                moveSpeed = 9f;
+                ProcessQueenInputs();
+                break;
+            default:
+                moveSpeed = defaultMoveSpeed;
+                ProcessPawnInputs();
+                break;
+        }
+    }
+
+    void ProcessPawnInputs()
+    {
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        // Restrict to cardinal directions
+        if (Mathf.Abs(moveX) > Mathf.Abs(moveY))
+        {
+            moveDirection = new Vector2(moveX, 0).normalized;
+        }
+        else
+        {
+            moveDirection = new Vector2(0, moveY).normalized;
+        }
+    }
+
+    void ProcessBishopInputs()
+    {
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        // Restrict to diagonal movements
+        if (Mathf.Abs(moveX) == Mathf.Abs(moveY))
+        {
+            moveDirection = new Vector2(moveX, moveY).normalized;
+        }
+    }
+
+    void ProcessKnightInputs()
+    {
+        // Teleportation logic
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            StartCoroutine(Teleport(Vector2.up));
+        }
+        else if (Input.GetKeyDown(KeyCode.S))
+        {
+            StartCoroutine(Teleport(Vector2.down));
+        }
+        else if (Input.GetKeyDown(KeyCode.Q))
+        {
+            StartCoroutine(Teleport(Vector2.left));
+            // Rotate the knight to face left
+            transform.rotation = Quaternion.Euler(0, 0, 0); // Default is facing left
+        }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            StartCoroutine(Teleport(Vector2.right));
+            // Rotate the knight to face right
+            transform.rotation = Quaternion.Euler(0, 180, 0); // Y axis rotation for mirror effect
+        }
+    }
+
+    void ProcessRookInputs()
+    {
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        // Restrict to cardinal directions
+        if (Mathf.Abs(moveX) > Mathf.Abs(moveY))
+        {
+            moveDirection = new Vector2(moveX, 0).normalized;
+        }
+        else
+        {
+            moveDirection = new Vector2(0, moveY).normalized;
+        }
+    }
+
+    void ProcessQueenInputs()
+    {
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveY = Input.GetAxisRaw("Vertical");
+
+        moveDirection = new Vector2(moveX, moveY).normalized;
+    }
+
+    bool IsWater(Vector2 position)
+    {
+        return Physics2D.OverlapPoint(position, waterLayer) != null;
+    }
+
+    IEnumerator Teleport(Vector2 direction)
+    {
+        Vector2 targetPosition = rb.position + direction * moveSpeed;
+
+        if (!IsWater(targetPosition))
+        {
+            isTeleporting = true;
+            rb.position = targetPosition;
+            yield return new WaitForSeconds(teleportCooldown);
+            isTeleporting = false;
+        }
+        else
+        {
+            Debug.Log("Cannot teleport to water!");
+        }
+    }
+
+    void Move()
+    {
+        if (!isTeleporting)
+        {
+            rb.velocity = moveDirection * moveSpeed;
+        }
+        else
+        {
+            rb.velocity = Vector2.zero;
+        }
+    }
+}
