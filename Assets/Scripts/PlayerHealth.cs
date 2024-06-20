@@ -22,7 +22,17 @@ public class PlayerHealth : MonoBehaviour
         InitializeMaxHealth();
         currentHealth = maxHealth;
         UpdateHearths();
-        Debug.Log(currentHealth + "/" + maxHealth);
+        //Debug.Log(currentHealth + "/" + maxHealth);
+    }
+
+    public int GetHealth()
+    {
+        return currentHealth;
+    }
+
+    public int GetMaxHealth()
+    {
+        return maxHealth;
     }
 
     private void InitializeMaxHealth()
@@ -43,7 +53,7 @@ public class PlayerHealth : MonoBehaviour
                 maxHealth = 5;
                 break;
             case 4:
-                maxHealth = 9;
+                maxHealth = 3;
                 break;
             default:
                 maxHealth = 1;

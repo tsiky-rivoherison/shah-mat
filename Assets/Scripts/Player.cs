@@ -55,7 +55,7 @@ public class Player : MonoBehaviour
                 ProcessPawnInputs();
                 break;
             case 1: // Bishop
-                moveSpeed = 9f;
+                moveSpeed = 12f;
                 ProcessBishopInputs();
                 break;
             case 2: // Knight

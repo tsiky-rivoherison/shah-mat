@@ -20,19 +20,19 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
    - **Mouvement**: Se déplace en diagonale (nécessite d'appuyer sur deux touches simultanément).
    - **Vitesse**: Très rapide.
    - **Taille**: Moyenne.
-   - **Vie**: 1
+   - **Vie**: 2
 
 3. **Cavalier**
    - **Mouvement**: Téléporte de 3 unités dans n'importe quelle direction.
-   - **Vitesse**: Modérée.
+   - **Vitesse**: None.
    - **Taille**: Moyenne.
-   - **Vie**: 1
+   - **Vie**: 2
 
 4. **Tour**
    - **Mouvement**: Se déplace horizontalement ou verticalement.
    - **Vitesse**: Plus rapide que le Pion.
    - **Taille**: Moyenne.
-   - **Vie**: 3
+   - **Vie**: 5
 
 5. **Reine**
    - **Mouvement**: Se déplace dans toutes les directions (comme une combinaison de Fou et Tour).
@@ -42,7 +42,7 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
 
 ## Stratégie
 
-Pour réussir dans les 4 niveaux du jeu, vous devrez vous transformer stratégiquement en différentes pièces d'échecs pour tirer parti de leurs capacités uniques. Par exemple :
+Pour réussir dans les 4 niveaux du jeu, vous devrez vous transformer stratégiquement en différentes pièces d'échecs pour tirer parti de leurs capacités uniques :
 
 - Utilisez le **Pion** pour naviguer dans des passages étroits grâce à sa petite taille.
 - Utilisez le **Fou** pour traverser rapidement la carte en utilisant le mouvement diagonal.
