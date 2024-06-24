@@ -29,7 +29,6 @@ public class PlayerHealth : MonoBehaviour
     void Update()
     {
         UpdateHealthForCurrentPiece();
-        UpdateHearths();
     }
 
     private void UpdateHealthForCurrentPiece()
