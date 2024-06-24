@@ -100,7 +100,6 @@ public class Player : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
-        // Restrict to cardinal directions
         if (Mathf.Abs(moveX) > Mathf.Abs(moveY))
         {
             moveDirection = new Vector2(moveX, 0).normalized;
@@ -116,7 +115,6 @@ public class Player : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
-        // Restrict to diagonal movements
         if (Mathf.Abs(moveX) == Mathf.Abs(moveY))
         {
             moveDirection = new Vector2(moveX, moveY).normalized;
@@ -125,7 +123,6 @@ public class Player : MonoBehaviour
 
     void ProcessKnightInputs()
     {
-        // Teleportation logic
         if (Input.GetKeyDown(KeyCode.Z))
         {
             StartCoroutine(Teleport(Vector2.up));
@@ -137,14 +134,12 @@ public class Player : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.Q))
         {
             StartCoroutine(Teleport(Vector2.left));
-            // Rotate the knight to face left
-            transform.rotation = Quaternion.Euler(0, 0, 0); // Default is facing left
+            transform.rotation = Quaternion.Euler(0, 0, 0);
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
             StartCoroutine(Teleport(Vector2.right));
-            // Rotate the knight to face right
-            transform.rotation = Quaternion.Euler(0, 180, 0); // Y axis rotation for mirror effect
+            transform.rotation = Quaternion.Euler(0, 180, 0);
         }
     }
 
@@ -153,7 +148,6 @@ public class Player : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveY = Input.GetAxisRaw("Vertical");
 
-        // Restrict to cardinal directions
         if (Mathf.Abs(moveX) > Mathf.Abs(moveY))
         {
             moveDirection = new Vector2(moveX, 0).normalized;
@@ -252,6 +246,4 @@ public class Player : MonoBehaviour
             Debug.LogError("No GameObject found with the name 'Spawn'");
         }
     }
-    public SwitchPlayer GetSwitchPlayer() { return switchPlayer; }
-    public PlayerHealth GetPlayerHealth() { return playerHealth; }
 }

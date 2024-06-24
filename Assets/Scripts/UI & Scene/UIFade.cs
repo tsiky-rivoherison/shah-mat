@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 public class UIFade : Singleton<UIFade>
 {
-    // Start is called before the first frame update
     public Image fadeScreen;
     private float fadeSpeed = 1f;
 

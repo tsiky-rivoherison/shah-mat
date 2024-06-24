@@ -49,7 +49,6 @@ public class EnemyAI : MonoBehaviour
             Vector2 roamPosition = GetRoamingPosition();
             enemyPathFinding.MoveTo(roamPosition);
 
-            // Check distance to player
             if (Vector2.Distance(transform.position, playerTransform.position) < 2f)
             {
                 state = State.Chasing;
@@ -64,17 +63,15 @@ public class EnemyAI : MonoBehaviour
     {
         while (state == State.Chasing)
         {
-            // Move towards the player
             enemyPathFinding.MoveTo(playerTransform.position);
 
-            // Check distance to player
             if (Vector2.Distance(transform.position, playerTransform.position) >= 2f)
             {
                 state = State.Roaming;
                 break;
             }
 
-            yield return null; // Wait for the next frame
+            yield return null;
         }
     }
 

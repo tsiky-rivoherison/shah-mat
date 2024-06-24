@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class AreaEntrance : MonoBehaviour
 {
-    // Start is called before the first frame update
     public string transitionName;
     public Player player;
 

@@ -10,14 +10,13 @@ public class PlayerHealth : MonoBehaviour
     private float damageRecoveryTime = 1f;
 
     private SwitchPlayer switchPlayer;
-    private Dictionary<int, int> pieceHealths = new Dictionary<int, int>(); // Dictionnaire pour stocker la vie de chaque pièce
+    private Dictionary<int, int> pieceHealths = new Dictionary<int, int>();
     private bool canTakeDamage = true;
 
     void Start()
     {
         switchPlayer = GetComponent<SwitchPlayer>();
 
-        // Initialisation de la santé maximale et courante pour chaque pièce
         for (int i = 0; i < switchPlayer.pieces.Length; i++)
         {
             InitializeMaxHealth(i);
@@ -145,17 +144,5 @@ public class PlayerHealth : MonoBehaviour
     {
         yield return new WaitForSeconds(damageRecoveryTime);
         canTakeDamage = true;
-    }
-
-    private void UpdateHearths()
-    {
-        /*if (hearths == null)
-        {
-            hearths = GameObject.Find("Hearths").GetComponent<Slider>();
-        }
-
-        hearths.maxValue = maxHealth;
-        hearths.value = currentHealth;
-        */
     }
 }
