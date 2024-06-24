@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 16263134277199682}
   - component: {fileID: 16263134277199683}
   - component: {fileID: 16263134277199685}
+  - component: {fileID: 1725226670}
   m_Layer: 0
   m_Name: Pawn
   m_TagString: Player
@@ -26,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 16263134277199680}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.01, y: 0.03, z: 0}
+  m_LocalPosition: {x: -0.009, y: -0.249, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -98,8 +99,24 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.024123192, y: -0.039198875}
-  m_Size: {x: 0.57784843, y: 0.6080036}
+  m_Offset: {x: -0.021572113, y: -0.029004931}
+  m_Size: {x: 0.54216766, y: 0.5876157}
+  m_Direction: 0
+--- !u!70 &1725226670
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263134277199680}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.022935867, y: -0.030581832}
+  m_Size: {x: 0.5769539, y: 0.6330197}
   m_Direction: 0
 --- !u!1 &16263134742521137
 GameObject:
@@ -112,6 +129,7 @@ GameObject:
   - component: {fileID: 16263134742521139}
   - component: {fileID: 16263134742521136}
   - component: {fileID: 16263134742521138}
+  - component: {fileID: 1354750478}
   m_Layer: 0
   m_Name: Knight
   m_TagString: Player
@@ -202,6 +220,22 @@ CapsuleCollider2D:
   m_Offset: {x: -0.027853012, y: 0.030638695}
   m_Size: {x: 0.80786896, y: 1.0696926}
   m_Direction: 0
+--- !u!70 &1354750478
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263134742521137}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.030584335, y: 0.030581951}
+  m_Size: {x: 0.82770157, y: 1.1029367}
+  m_Direction: 0
 --- !u!1 &16263135873523415
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +247,7 @@ GameObject:
   - component: {fileID: 16263135873523417}
   - component: {fileID: 16263135873523414}
   - component: {fileID: 16263135873523416}
+  - component: {fileID: 415488886}
   m_Layer: 0
   m_Name: Rook
   m_TagString: Player
@@ -303,6 +338,22 @@ CapsuleCollider2D:
   m_Offset: {x: -0.027853012, y: 0.069633484}
   m_Size: {x: 0.76330185, y: 1.1253967}
   m_Direction: 0
+--- !u!70 &415488886
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263135873523415}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.030582428, y: 0.066260576}
+  m_Size: {x: 0.807312, y: 1.1641002}
+  m_Direction: 0
 --- !u!1 &16263136232097929
 GameObject:
   m_ObjectHideFlags: 0
@@ -314,6 +365,7 @@ GameObject:
   - component: {fileID: 16263136232097931}
   - component: {fileID: 16263136232097928}
   - component: {fileID: 16263136232097930}
+  - component: {fileID: 1590958003}
   m_Layer: 0
   m_Name: Bishop
   m_TagString: Player
@@ -404,6 +456,22 @@ CapsuleCollider2D:
   m_Offset: {x: -0.027853012, y: 0.019449234}
   m_Size: {x: 0.5627556, y: 1.0026093}
   m_Direction: 0
+--- !u!70 &1590958003
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263136232097929}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.030582428, y: 0.017839432}
+  m_Size: {x: 0.58304596, y: 1.0264826}
+  m_Direction: 0
 --- !u!1 &16263136265904821
 GameObject:
   m_ObjectHideFlags: 0
@@ -415,6 +483,7 @@ GameObject:
   - component: {fileID: 16263136265904823}
   - component: {fileID: 16263136265904820}
   - component: {fileID: 16263136265904822}
+  - component: {fileID: 1014436996}
   m_Layer: 0
   m_Name: Queen
   m_TagString: Player
@@ -505,6 +574,22 @@ CapsuleCollider2D:
   m_Offset: {x: -0.028377762, y: 0.07849238}
   m_Size: {x: 0.9199788, y: 1.1669222}
   m_Direction: 0
+--- !u!70 &1014436996
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263136265904821}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -0.027939375, y: 0.074708015}
+  m_Size: {x: 0.9381369, y: 1.1963313}
+  m_Direction: 0
 --- !u!1 &16263136330219637
 GameObject:
   m_ObjectHideFlags: 0
@@ -519,6 +604,7 @@ GameObject:
   - component: {fileID: 16263136330219641}
   - component: {fileID: 16263136330219642}
   - component: {fileID: 16263136330219645}
+  - component: {fileID: 6207512207935607070}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -580,9 +666,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   defaultMoveSpeed: 5
-  waterLayer:
-    serializedVersion: 2
-    m_Bits: 16
+  spawnPoint: {fileID: 0}
 --- !u!114 &16263136330219641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -663,5 +747,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 420ec2827b3a97d40b47094c784e8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6207512207935607070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16263136330219637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368ebe4706b58a5418cd654e25e00bfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SwitchPlayer : MonoBehaviour
+public class SwitchPlayer : Singleton<SwitchPlayer>
 {
     public GameObject[] pieces; // Array to hold the different pieces
     private int currentPieceIndex = 0;
@@ -33,26 +33,26 @@ public class SwitchPlayer : MonoBehaviour
             SwitchToPiece(4);
     }
 
-    void SwitchToPiece(int newPieceIndex)
+    public void SwitchToPiece(int newPieceIndex)
     {
         if (newPieceIndex < 0 || newPieceIndex >= pieces.Length || newPieceIndex == currentPieceIndex)
         {
             return;
         }
 
-        // Deactivate current piece
-        pieces[currentPieceIndex].SetActive(false);
+        if(pieces[newPieceIndex] != null)
+        {
+            pieces[currentPieceIndex].SetActive(false);
 
-        // Activate new piece
-        pieces[newPieceIndex].SetActive(true);
+            pieces[newPieceIndex].SetActive(true);
+        
+            currentPieceIndex = newPieceIndex;
 
-        // Update current piece index
-        currentPieceIndex = newPieceIndex;
+        }
     }
 
     public int GetCurrentPieceIndex()
     {
         return currentPieceIndex;
     }
-
 }

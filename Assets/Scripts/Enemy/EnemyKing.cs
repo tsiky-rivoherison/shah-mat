@@ -17,6 +17,7 @@ public class EnemyKing : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             SceneManagement.Instance.SetTransitionName(SceneTransitionName);
+            UIFade.Instance.FadeToBlack();
             StartCoroutine(LoadSceneRoutine());
         }
     }

@@ -18,6 +18,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Level 3.unity
     guid: fa4323fbea354b746a68bc03a3b2406c
   - enabled: 1
+    path: Assets/Scenes/Defeat.unity
+    guid: 9c408288af123db4eb5db86b5b2229c5
+  - enabled: 1
     path: Assets/Scenes/Victory.unity
     guid: 384acb8c5f58b2c4b8448984427b3445
   m_configObjects: {}

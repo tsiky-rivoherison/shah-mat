@@ -12,6 +12,7 @@ public class AreaEntrance : MonoBehaviour
     {
         if (transitionName == SceneManagement.Instance.SceneTransitionName) {
             player.transform.position = this.transform.position;
+            UIFade.Instance.FadeToWhite();            
         }
     }
 }

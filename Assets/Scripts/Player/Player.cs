@@ -1,8 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
-public class Player : MonoBehaviour
+public class Player : Singleton<Player>
 {
     public float defaultMoveSpeed = 3f;
     private float moveSpeed;
@@ -10,12 +10,16 @@ public class Player : MonoBehaviour
     private Vector2 moveDirection;
 
     private SwitchPlayer switchPlayer;
+    private PlayerHealth playerHealth;
     private bool isTeleporting = false;
     private float teleportCooldown = 0.2f;
-    public LayerMask waterLayer;
 
-    void Start()
+    public Tilemap waterTilemap;
+    public Transform spawnPoint;
+
+    protected override void Awake()
     {
+        base.Awake();
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
         {
@@ -28,6 +32,11 @@ public class Player : MonoBehaviour
             Debug.LogError("SwitchPlayer script is missing on the object Player!");
         }
 
+        playerHealth = GetComponent<PlayerHealth>();
+        if (playerHealth == null)
+        {
+            Debug.LogError("PlayerHealth script is missing on the object Player!");
+        }
     }
 
     void Update()
@@ -35,6 +44,15 @@ public class Player : MonoBehaviour
         if (!isTeleporting)
         {
             ProcessInputs();
+        }
+
+        if (IsWater(rb.position))
+        {
+            Debug.Log("Player in water!");
+            if (!playerHealth.Sinking())
+            {
+                MoveToSpawnPoint();
+            }
         }
     }
 
@@ -156,7 +174,9 @@ public class Player : MonoBehaviour
 
     bool IsWater(Vector2 position)
     {
-        return Physics2D.OverlapPoint(position, waterLayer) != null;
+        Vector3Int cellPosition = waterTilemap.WorldToCell(position);
+        TileBase tile = waterTilemap.GetTile(cellPosition);
+        return tile != null;
     }
 
     IEnumerator Teleport(Vector2 direction)
@@ -178,13 +198,28 @@ public class Player : MonoBehaviour
 
     void Move()
     {
-        if (!isTeleporting)
+        Vector2 targetPosition = rb.position + moveDirection * moveSpeed * Time.fixedDeltaTime;
+
+        if (!IsWater(targetPosition))
         {
             rb.velocity = moveDirection * moveSpeed;
         }
         else
         {
             rb.velocity = Vector2.zero;
+            Debug.Log("Cannot move to water!");
+        }
+    }
+
+    void MoveToSpawnPoint()
+    {
+        if (spawnPoint != null)
+        {
+            rb.position = spawnPoint.position;
+        }
+        else
+        {
+            Debug.LogError("Spawn point not set!");
         }
     }
 }
