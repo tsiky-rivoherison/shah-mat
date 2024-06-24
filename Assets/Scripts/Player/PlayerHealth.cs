@@ -92,7 +92,6 @@ public class PlayerHealth : MonoBehaviour
         pieceHealths[switchPlayer.GetCurrentPieceIndex()] = currentHealth;
 
         StartCoroutine(DamageRecoveryRoutine());
-        UpdateHearths();
         CheckIfPlayerDeath();
     }
 
