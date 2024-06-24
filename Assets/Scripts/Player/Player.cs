@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class Player : Singleton<Player>
+public class Player : MonoBehaviour
 {
     public float defaultMoveSpeed = 3f;
     private float moveSpeed;
@@ -17,9 +17,9 @@ public class Player : Singleton<Player>
     public Tilemap waterTilemap;
     public Transform spawnPoint;
 
-    protected override void Awake()
+    private Player() {}
+    void Start()
     {
-        base.Awake();
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
         {
@@ -222,4 +222,36 @@ public class Player : Singleton<Player>
             Debug.LogError("Spawn point not set!");
         }
     }
+
+    void FindWaterTilemap()
+    {
+        GameObject waterObject = GameObject.FindGameObjectWithTag("Water");
+        if (waterObject != null)
+        {
+            waterTilemap = waterObject.GetComponent<Tilemap>();
+            if (waterTilemap == null)
+            {
+                Debug.LogError("Tilemap component missing on the object with tag 'Water'");
+            }
+        }
+        else
+        {
+            Debug.LogError("No GameObject found with tag 'Water'");
+        }
+    }
+
+    void FindSpawnPoint()
+    {
+        GameObject spawnObject = GameObject.Find("Spawn");
+        if (spawnObject != null)
+        {
+            spawnPoint = spawnObject.transform;
+        }
+        else
+        {
+            Debug.LogError("No GameObject found with the name 'Spawn'");
+        }
+    }
+    public SwitchPlayer GetSwitchPlayer() { return switchPlayer; }
+    public PlayerHealth GetPlayerHealth() { return playerHealth; }
 }

@@ -2,11 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HearthManagement : Singleton<HearthManagement>
+public class HearthManagement : MonoBehaviour
 {
     public PlayerHealth playerHealth;
     private int hearth;
 
+    void Start() {
+        playerHealth = GameObject.FindWithTag("Player").GetComponent<Player>().GetComponent<PlayerHealth>();
+    }
+    
     void Update()
     {
         hearth = playerHealth.GetHealth();

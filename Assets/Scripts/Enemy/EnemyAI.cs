@@ -12,10 +12,11 @@ public class EnemyAI : MonoBehaviour
 
     private State state;
     private EnemyPathFinding enemyPathFinding;
-    public Transform playerTransform; // Reference to the player
+    private Transform playerTransform;
 
     private void Awake()
     {
+        playerTransform = GameObject.FindWithTag("Player").GetComponent<Player>().transform;
         enemyPathFinding = GetComponent<EnemyPathFinding>();
         state = State.Roaming;
     }

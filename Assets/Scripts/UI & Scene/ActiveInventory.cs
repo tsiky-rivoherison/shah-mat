@@ -4,8 +4,16 @@ using UnityEngine;
 
 public class ActiveInventory : MonoBehaviour
 {
-    public SwitchPlayer switchPlayer;
+    private SwitchPlayer switchPlayer;
     private int currentPieceIndex = 0;
+
+    void Start() {
+        switchPlayer = GameObject.FindWithTag("Player").GetComponent<Player>().GetComponent<SwitchPlayer>();
+        if(switchPlayer == null)
+        {
+            Debug.LogWarning("Missing switch");
+        }
+    }
 
     void Update()
     {

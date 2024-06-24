@@ -48,7 +48,7 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
 ## Ennemies
 
 - **Roi adverse**: Touchez-le pour passer au niveau suivant (ou précédent attention), rien de plus simple.
-- **Reine adverse**: Elle se balade sur la carte avec ses copines. Avec sa carrure de reine, elle a 50% de vous infliger 1 point de dégat - elle n'a pas été élevée pour la guerre -, et vous avez 50% de chance de lui en infliger - mais elle est tenace avec ses 9 points de vie. Elle est très rapide et si elle vous voit, fuyez !
+- **Reine adverse**: Elle se balade sur la carte avec ses copines. Avec sa carrure de reine, elle a 50% de vous infliger 1 point de dégat - elle n'a pas été élevée pour la guerre -, et vous avez 50% de chance de lui en infliger - mais elle est tenace avec ses 9 points de vie. Elle est très rapide et si elle vous voit, fuyez, elle risque de vous pousser dans l'eau, elle sait se défendre !
 
 ## Stratégie
 

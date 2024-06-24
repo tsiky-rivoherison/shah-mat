@@ -5,8 +5,13 @@ using TMPro;
 
 public class AttackUI : MonoBehaviour
 {
-    public SwitchPlayer switchPlayer;
+    private SwitchPlayer switchPlayer;
     private int damageFromPlayer;
+
+    void Start() {
+        switchPlayer = GameObject.FindWithTag("Player").GetComponent<Player>().GetComponent<SwitchPlayer>();
+    }
+
     void Update()
     {
         int activePiece = switchPlayer.GetCurrentPieceIndex();

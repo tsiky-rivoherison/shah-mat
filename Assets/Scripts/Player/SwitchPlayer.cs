@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SwitchPlayer : Singleton<SwitchPlayer>
+public class SwitchPlayer : MonoBehaviour
 {
     public GameObject[] pieces; // Array to hold the different pieces
     private int currentPieceIndex = 0;
