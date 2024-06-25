@@ -43,7 +43,7 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
    - **Vitesse**: Rapide.
    - **Taille**: Grande.
    - **Vie**: 3
-   - **Dégat**: 2
+   - **Dégat**: 4
 
 ## Ennemies
 
