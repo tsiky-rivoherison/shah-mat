@@ -5,8 +5,8 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
 ## Présentation du Gameplay
 
 - **Objectif**: Toucher le roi adverse pour remporter le niveau.
-- **Condition de Défaite**: Collision avec une pièce ennemie, ce qui entraîne le redémarrage du niveau.
-- **Transformation**: Vous pouvez vous transformer en différentes pièces d'échecs en utilisant les touches de 1 à 5, chacune ayant ses propres caractéristiques de mouvement et capacités.
+- **Condition de défaite**: Toutes vos pièces n'ont plus de vie.
+- **Transformation**: Vous pouvez vous transformer en différentes pièces d'échecs en utilisant les touches de 1 à 5, chacune ayant ses propres caractéristiques de mouvement, vie et capacités.
 
 ## Transformations des Pièces d'Échecs
 
@@ -52,12 +52,12 @@ Shah Mat est un jeu RPG 2D où vous contrôlez différentes pièces d'échecs po
 
 ## Stratégie
 
-Pour réussir dans les 4 niveaux du jeu, vous devrez vous transformer stratégiquement en différentes pièces d'échecs pour tirer parti de leurs capacités uniques :
+Pour réussir dans les 3 niveaux du jeu, vous devrez vous transformer stratégiquement en différentes pièces d'échecs pour tirer parti de leurs capacités uniques :
 
 - Utilisez le **Pion** pour naviguer dans des passages étroits grâce à sa petite taille.
-- Utilisez le **Fou** pour traverser rapidement la carte en utilisant le mouvement diagonal (une bonne alternative à la Reine).
+- Utilisez le **Fou** pour traverser rapidement la carte en utilisant le mouvement diagonal (un peu chiant mais une bonne alternative à la Reine).
 - Employez le **Cavalier** pour se téléporter au-delà des obstacles ou des ennemis.
-- Choisissez la **Tour** pour un équilibre entre vitesse et résistance contre les attaques ennemies.
+- Choisissez la **Tour** pour temporiser avec votre résistance contre les attaques ennemies.
 - Utilisez la **Reine** pour un mouvement polyvalent et une durabilité permettant de résister aux rencontres avec les ennemis.
 
 ## Contrôles
